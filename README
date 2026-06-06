@@ -1,0 +1,98 @@
+# 🧬 Multi-Agent RAG System (Denoising Pipeline)
+
+A **Retrieval-Augmented Generation (RAG)** system built with multiple AI agents that improves answer quality by adding verification, contradiction detection, and confidence scoring before generating responses.
+
+---
+
+## 🚀 Project Overview
+
+This project builds a smart AI system that can:
+- Read PDF documents 📄  
+- Convert them into searchable knowledge (vector database) 🧠  
+- Answer user questions based ONLY on document context 💬  
+- Reduce hallucinations using multiple AI agents ⚙️  
+
+Instead of a single LLM, this system uses a **multi-agent pipeline**.
+
+---
+
+## 🧠 How It Works (Pipeline)
+
+### 1. 📄 Document Loading
+PDF is loaded using:
+- `PyPDFLoader`
+
+---
+
+### 2. ✂️ Chunking
+Large text is split into smaller pieces:
+- Chunk size: 500
+- Overlap: 100
+
+This helps AI understand context better.
+
+---
+
+### 3. 🧮 Embedding Creation
+Text is converted into numerical vectors using:
+- `sentence-transformers/all-MiniLM-L6-v2`
+
+---
+
+### 4. 🗄 Vector Database
+Vectors are stored in:
+- `ChromaDB`
+
+This allows fast similarity search.
+
+---
+
+## 🤖 Multi-Agent System
+
+### 🔎 1. Retrieval Agent
+Finds relevant chunks from the PDF using similarity search.
+
+---
+
+### ✅ 2. Verification Agent
+Checks if relevant documents were successfully retrieved.
+
+---
+
+### ⚖️ 3. Contradiction Agent
+Detects conflicting information inside retrieved chunks (basic version).
+
+---
+
+### 🧪 4. Confidence Agent
+Calculates answer quality score:
+
+
+
+
+
+### Working Principle #####
+User Query
+↓
+Retrieval Agent (fetch documents)
+↓
+Verification Agent (check validity)
+↓
+Contradiction Agent (scan conflicts)
+↓
+Context Builder
+↓
+Generation Agent (LLM answer)
+↓
+Confidence Score
+↓
+Final Response
+
+---
+
+## 📦 Installation
+
+### 1. Clone project
+```bash
+git clone https://github.com/yourname/rag-multi-agent.git
+cd rag-multi-agent
